@@ -142,6 +142,22 @@ describe("defu", () => {
     });
   });
 
+  it("should handle null arguments", () => {
+    expect(defu({ a: 1 }, null)).toEqual({ a: 1 });
+    expect(defu(null, { a: 1 })).toEqual({ a: 1 });
+    expect(defu({ a: 1 }, null, { b: 2 })).toEqual({ a: 1, b: 2 });
+  });
+
+  it("should handle undefined arguments", () => {
+    expect(defu({ a: 1 }, undefined)).toEqual({ a: 1 });
+    expect(defu(undefined, { a: 1 })).toEqual({ a: 1 });
+    expect(defu({ a: 1 }, undefined, { b: 2 })).toEqual({ a: 1, b: 2 });
+  });
+
+  it("should handle all null/undefined arguments", () => {
+    expect(defu(null, undefined, null)).toEqual({});
+  });
+
   it("should merge types of more than two objects", () => {
     interface SomeConfig {
       foo: string;
